@@ -12,7 +12,10 @@ const rutaCandidatos = path.join(__dirname, "data", "candidatos.json");
 const rutaVotos = path.join(__dirname, "data", "votos.json");
 
 function leerVotos() {
-  const data = fs.readFileSync(rutaVotos, "utf8");
+  let data = fs.readFileSync(rutaVotos, "utf8");
+  if (data.charCodeAt(0) === 0xFEFF) {
+    data = data.slice(1);
+  }
   return JSON.parse(data);
 }
 
@@ -21,7 +24,10 @@ function guardarVotos(votos) {
 }
 
 function leerCandidatos() {
-  const data = fs.readFileSync(rutaCandidatos, "utf8");
+  let data = fs.readFileSync(rutaCandidatos, "utf8");
+  if (data.charCodeAt(0) === 0xFEFF) {
+    data = data.slice(1);
+  }
   return JSON.parse(data);
 }
 
@@ -59,6 +65,10 @@ app.post("/api/candidatos", function (req, res) {
   });
 });
 
+
+app.get("/tablero-resultados.html", function (req, res) {
+  res.sendFile(path.join(__dirname, "resultados.html"));
+});
 
 app.get("/api/votos", function (req, res) {
   const votos = leerVotos();
